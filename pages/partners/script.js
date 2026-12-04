@@ -106,6 +106,24 @@ const partnersAll = [
     name: "УчимЗнаем",
     key: "uchim_znayem",
   },
+  {
+    src: "./img/partners/cyberproect.png",
+    alt: "Киберпротект",
+    name: "Киберпротект",
+    key: "cyberprotect",
+  },
+  {
+    src: "./img/partners/rtk.png",
+    alt: "ЦНИИ РТК",
+    name: "ЦНИИ РТК",
+    key: "cnii_rtk",
+  },
+  {
+    src: "./img/partners/rwb_logo.jpg",
+    alt: "Wildberries & Russ",
+    name: "Wildberries & Russ",
+    key: "wildberries_russ",
+  },
 ];
 
 const partnersDescriptions = {
