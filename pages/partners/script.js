@@ -124,6 +124,12 @@ const partnersAll = [
     name: "Wildberries &&nbsp;Russ",
     key: "wildberries_russ",
   },
+  {
+    src: "./img/partners/goin.png",
+    alt: "ФГБУ 'ГОИН'",
+    name: "ФГБУ 'ГОИН'",
+    key: "fgbu_goin",
+  },
 ];
 
 const partnersDescriptions = {
