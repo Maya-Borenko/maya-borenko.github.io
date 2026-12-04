@@ -121,7 +121,7 @@ const partnersAll = [
   {
     src: "./img/partners/rwb_logo.jpg",
     alt: "Wildberries &&nbsp;Russ",
-    name: "Wildberries & Russ",
+    name: "Wildberries &&nbsp;Russ",
     key: "wildberries_russ",
   },
 ];
