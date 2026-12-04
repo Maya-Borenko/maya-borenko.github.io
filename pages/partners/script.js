@@ -126,8 +126,8 @@ const partnersAll = [
   },
   {
     src: "./img/partners/goin.png",
-    alt: "ФГБУ 'ГОИН'",
-    name: "ФГБУ 'ГОИН'",
+    alt: "ФГБУ  «ГОИН»",
+    name: "ФГБУ  «ГОИН»",
     key: "fgbu_goin",
   },
 ];
