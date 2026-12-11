@@ -142,8 +142,8 @@ const partnersAll = [
   },
   {
     src: "./img/partners/rwb_logo.jpg",
-    alt: "Wildberries & Russ",
-    name: "Wildberries & Russ",
+    alt: "Wildberries &&nbsp;Russ",
+    name: "Wildberries &&nbsp;Russ",
     key: "wildberries_russ",
     weight: 1,
   },
