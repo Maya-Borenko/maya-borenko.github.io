@@ -6,31 +6,153 @@ function syncHeaderBlocks() {
   }
 }
 window.addEventListener("resize", syncHeaderBlocks);
-
 const partnersAll = [
+  {
+    src: "./img/partners/rostec.jpg",
+    alt: "Госкорпорация Ростех",
+    name: "Госкорпорация Ростех",
+    key: "rostec",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/rosatom.jpg",
+    alt: "Росатом",
+    name: "Росатом",
+    key: "rosatom",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/samsung.png",
+    alt: "IT-школа Samsung",
+    name: "IT-школа Samsung",
+    key: "it_school",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/yandex.jpg",
+    alt: "Яндекс.Лицей",
+    name: "Яндекс.Лицей",
+    key: "yandex_lyceum",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/1C.jpg",
+    alt: "Фирма 1С",
+    name: "Фирма 1С",
+    key: "1c",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/croc.jpg",
+    alt: "КРОК",
+    name: "КРОК",
+    key: "krok",
+    weight: 2,
+  },
+  {
+    src: "./img/partners/astra.jpg",
+    alt: "Группа Астра",
+    name: "Группа Астра",
+    key: "astra",
+    weight: 3,
+  },
+  {
+    src: "./img/partners/sibur.png",
+    alt: "Сибур",
+    name: "Сибур",
+    key: "sibur",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/generium.png",
+    alt: "Генериум",
+    name: "Генериум",
+    key: "generium",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/rosel.png",
+    alt: "Росэлектроника",
+    name: "Росэлектроника",
+    key: "roselectronic",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/ascon.jpg",
+    alt: "Аскон",
+    name: "Аскон",
+    key: "ascon",
+    weight: 2,
+  },
+  {
+    src: "./img/partners/roscosmos.jpg",
+    alt: "Роскосмос",
+    name: "Роскосмос",
+    key: "rosspace",
+    weight: 2,
+  },
+  {
+    src: "./img/partners/rosreestr.png",
+    alt: "Росреестр",
+    name: "Росреестр",
+    key: "rosrosreestr",
+    weight: 3,
+  },
+  {
+    src: "./img/partners/solar.jpg",
+    alt: "Ростелеком Солар",
+    name: "Ростелеком Солар",
+    key: "solar",
+    weight: 3,
+  },
+  {
+    src: "./img/partners/eremex.jpg",
+    alt: "Эремекс",
+    name: "Эремекс",
+    key: "eremex",
+    weight: 2,
+  },
+  {
+    src: "./img/partners/kurchatov_institute.png",
+    alt: "Курчатовский институт",
+    name: "Курчатовский институт",
+    key: "kurchatov_institute",
+    weight: 1,
+  },
   {
     src: "./img/partners/uchim_znayem.png",
     alt: "УчимЗнаем",
     name: "УчимЗнаем",
     key: "uchim_znayem",
+    weight: 3,
   },
   {
     src: "./img/partners/cyberproect.png",
     alt: "Киберпротект",
     name: "Киберпротект",
     key: "cyberprotect",
+    weight: 2,
   },
   {
     src: "./img/partners/rtk.png",
     alt: "ЦНИИ РТК",
     name: "ЦНИИ РТК",
     key: "cnii_rtk",
+    weight: 2,
   },
   {
     src: "./img/partners/rwb_logo.jpg",
     alt: "Wildberries & Russ",
     name: "Wildberries & Russ",
     key: "wildberries_russ",
+    weight: 1,
+  },
+  {
+    src: "./img/partners/goin.png",
+    alt: "ФГБУ «ГОИН»",
+    name: "ФГБУ «ГОИН»",
+    key: "fgbu_goin",
+    weight: 2,
   },
 ];
 
@@ -81,6 +203,10 @@ function buildPartnerCells(partners) {
   });
   return frag;
 }
+function sortPartnersByWeight(list) {
+  // Стабильная сортировка: сначала по weight (1 → 3), при равенстве — исходный порядок.
+  return [...list].sort((a, b) => (a.weight ?? 99) - (b.weight ?? 99));
+}
 
 function renderPartnersSlider() {
   const track = document.getElementById("partnersTrack");
@@ -89,10 +215,11 @@ function renderPartnersSlider() {
   stopPartnersSlider();
   track.innerHTML = "";
 
-  if (!partnersAll.length) return;
+  const sortedPartners = sortPartnersByWeight(partnersAll);
+  if (!sortedPartners.length) return;
 
-  track.appendChild(buildPartnerCells(partnersAll));
-  track.appendChild(buildPartnerCells(partnersAll));
+  track.appendChild(buildPartnerCells(sortedPartners));
+  track.appendChild(buildPartnerCells(sortedPartners));
 
   partnersOffset = 0;
   track.style.transform = "translateX(0)";
